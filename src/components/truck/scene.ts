@@ -142,6 +142,33 @@ export function createTruckScene(
   const town = makeTown(glowTex);
   scene.add(town.near.points, town.far.points);
 
+  // The far bank: a night skyline wrapped right round the scene, mirrored so it has no seam.
+  // It only adds light, so its dark sky and water vanish into the night and the city is left
+  // sitting on the horizon, where the chrome and the lens can both catch it.
+  const SKY_R = 600;
+  const SKY_COPIES = 4; // an even number, so the mirrored copies meet all the way round
+  const HORIZON = 0.06; // how far below the picture's middle its waterline is
+  const skyline = new THREE.Mesh(
+    track(new THREE.CylinderGeometry(SKY_R, SKY_R, 1, 96, 1, true)),
+    track(new THREE.MeshBasicMaterial({ side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false, transparent: true, color: 0xa8a8a8 })),
+  );
+  skyline.visible = false;
+  skyline.rotation.y = 0.9;
+  scene.add(skyline);
+  const skyTex = track(
+    new THREE.TextureLoader().load("/images/night-skyline.webp", (t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = THREE.MirroredRepeatWrapping;
+      t.repeat.x = SKY_COPIES;
+      skyline.material.map = t;
+      skyline.material.needsUpdate = true;
+      skyline.scale.y = (((2 * Math.PI * SKY_R) / SKY_COPIES) * t.image.height) / t.image.width;
+      skyline.visible = true;
+      wake();
+    }),
+  );
+  void skyTex;
+
   // ---- the crossing ------------------------------------------------------
   // A suspension bridge that takes over from the open road in the last chapter.
   // The deck sits a hair under the road, so it only shows once the road fades.
@@ -319,6 +346,7 @@ export function createTruckScene(
     town.near.mat.opacity = 0.85 * (1 - span);
     town.near.points.visible = span < 0.999;
     town.far.points.position.y = (WATER + 2) * span;
+    skyline.position.y = skyline.scale.y * HORIZON - 3 + (WATER + 4) * span;
     pool.intensity = 260 * (1 - 0.55 * span);
     bridge.position.x = (4 - Math.min(4, cur)) * 24;
 
@@ -327,6 +355,7 @@ export function createTruckScene(
     if (travel > 0) {
       road.roll(travel);
       town.roll(travel);
+      skyline.rotation.y += travel / 2400;
     }
     // Wheels turn with the roll-in; at speed they are capped so the spokes read as spinning, not strobing.
     const spin = (Math.min(speed, 7) * dt + (introX - truck.position.x)) / 0.52;

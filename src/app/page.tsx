@@ -5,6 +5,8 @@ import { CorridorMap } from "@/components/CorridorMap";
 import { DoorDecal } from "@/components/DoorDecal";
 import { QuoteForm } from "@/components/QuoteForm";
 import { TruckStage } from "@/components/TruckStage";
+import { Turntable } from "@/components/Turntable";
+import { XrayHero } from "@/components/XrayHero";
 import { company, facts, services } from "@/lib/data";
 
 const [ftl, ltl] = services;
@@ -45,31 +47,41 @@ const chapters = [
 export default function Home() {
   return (
     <>
+      <XrayHero
+        lead={
+          <p className="rise max-w-[46ch] leading-relaxed text-white [--i:3] sm:text-lg">
+            {company.name} is a carrier based in Windsor, Ontario: four trucks hauling dry van
+            freight between Canada and the United States, with dispatch on the phone 24/7.
+          </p>
+        }
+      >
+        <h1 className="display text-[clamp(2.25rem,5.6vw,5.25rem)]">
+          {["Cross-border freight,", "Windsor to Detroit and back."].map((line, i) => (
+            <span key={line} className="line-mask" style={{ "--i": i } as React.CSSProperties}>
+              <span>{line} </span>
+            </span>
+          ))}
+        </h1>
+        <div className="rise mt-6 hidden gap-3 [--i:2] md:flex">
+          <Link href="/#quote" className="btn btn-light">
+            Get a quote
+          </Link>
+          <a href={company.phoneHref} className="btn btn-ghost-light tabular-nums">
+            <Phone aria-hidden className="size-4" />
+            Call dispatch {company.phone}
+          </a>
+        </div>
+      </XrayHero>
+
       <TruckStage chapters={chapters.map((c) => c.rail)}>
         <div className="shell flex h-svh flex-col pt-24 sm:pt-32">
-          <h1 className="display text-[clamp(2.9rem,7.4vw,6.5rem)]">
-            {["Cross-border freight,", "Windsor to Detroit", "and back."].map((line, i) => (
-              <span key={line} className="line-mask" style={{ "--i": i } as React.CSSProperties}>
-                <span>{line} </span>
-              </span>
-            ))}
-          </h1>
-          <p className="rise mt-6 max-w-[44ch] text-lg leading-relaxed text-mist [--i:4] sm:text-xl">
-            {company.name} is a carrier based in Windsor, Ontario. Four trucks hauling
-            dry van freight between Canada and the United States, with dispatch on the phone 24/7.
+          <h2 className="display max-w-[9em] text-5xl sm:text-7xl">Now walk around unit 878.</h2>
+          <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-mist sm:text-xl">
+            Keep scrolling and the camera circles the truck: a full trailer, a shared one, at
+            highway speed, and over the bridge.
           </p>
-          <div className="rise mt-8 hidden gap-3 [--i:5] md:flex">
-            <Link href="/#quote" className="btn btn-light">
-              Get a quote
-            </Link>
-            <a href={company.phoneHref} className="btn btn-ghost-light tabular-nums">
-              <Phone aria-hidden className="size-4" />
-              Call dispatch {company.phone}
-            </a>
-          </div>
         </div>
 
-        <h2 className="sr-only">What we haul</h2>
         {chapters.map((chapter, i) => (
           <article
             key={chapter.title}
@@ -94,6 +106,16 @@ export default function Home() {
       </TruckStage>
 
       <section id="border" className="on-navy bg-navy-deep text-white">
+        <div className="bridge-band">
+          <Image
+            src="/images/on-the-bridge.webp"
+            alt="Unit 878 crossing a suspension bridge at dusk, the city skyline behind it."
+            width={2688}
+            height={1520}
+            sizes="100vw"
+            className="h-full w-full object-cover object-[62%_50%]"
+          />
+        </div>
         <div className="shell py-20 sm:py-28">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="display max-w-[12em] text-5xl sm:text-7xl">
@@ -111,10 +133,20 @@ export default function Home() {
       </section>
 
       <section id="fleet" className="shell py-20 sm:py-28">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+          <div>
+            <h2 className="display text-5xl sm:text-7xl">Unit 878, all the way round.</h2>
+            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-steel">
+              A Freightliner Coronado: white cab, blue fenders, chrome grille. Take hold of it and
+              turn it. The model is built from our photographs, so the far side is a best guess.
+            </p>
+          </div>
+          <Turntable />
+        </div>
+        <div className="mt-20 flex flex-col gap-5 sm:mt-28 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="display text-5xl sm:text-7xl">And this is the real one.</h2>
           <p className="max-w-[44ch] text-lg leading-relaxed text-steel">
-            The model above is a drawing. These are photographs of unit 878 and trailer 8007: white
+            Everything above is a rendering. These are photographs of unit 878 and trailer 8007: white
             cab, blue fenders, our name on the door. It&apos;s the truck that shows up at your dock.
           </p>
         </div>
