@@ -24,7 +24,9 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="on-navy fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy-deep text-white">
+    <header className="on-navy fixed inset-x-0 top-0 z-50 text-white">
+      {/* the bar is a sheet of dark glass: the page shows through as it passes under */}
+      <div aria-hidden className="header-glass absolute inset-0 -z-10" />
       <div className="shell flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <Image
@@ -55,7 +57,6 @@ export function Header() {
             href={company.phoneHref}
             className="link-draw hidden items-center gap-2 font-semibold tabular-nums md:flex"
           >
-            <span aria-hidden className="size-2 rounded-full bg-amber" />
             <span className="font-medium text-mist max-xl:sr-only">Dispatch 24/7</span>
             {company.phone}
           </a>

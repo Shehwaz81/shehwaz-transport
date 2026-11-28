@@ -483,3 +483,211 @@
     animation: none;
   }
 }
+
+/* ---- hero: the truck at dusk, and a lens that looks inside the trailer ---- */
+/* The sky above the picture carries on in its own colour up to the header. */
+.xray {
+  background: linear-gradient(var(--color-navy-deep) 4rem, #072a6f 46%, #072e78 60%, var(--color-navy-deep) 82%);
+  touch-action: pan-y;
+  min-height: 36rem;
+}
+
+/* Narrow and upright screens show the whole truck, a little wider than the screen. */
+.xray-plate {
+  position: absolute;
+  z-index: -1;
+  left: -11%;
+  width: 132%;
+  bottom: 12.5rem;
+  aspect-ratio: 2688 / 1520;
+  -webkit-mask-image: linear-gradient(transparent, #000 24%);
+  mask-image: linear-gradient(transparent, #000 24%);
+  --x: 30%;
+  --y: 53%;
+  --r: 0px;
+}
+
+@media (min-width: 48rem) {
+  .xray-plate {
+    bottom: 6.5rem;
+  }
+}
+
+/* Wide screens fill with it, anchored to the road so extra height is all sky. A short window
+   keeps enough of that sky for the headline to clear the cab roof. */
+@media (min-aspect-ratio: 5/4) {
+  .xray {
+    min-height: min(60vw, 64rem);
+  }
+
+  .xray-plate {
+    left: 0;
+    width: 100%;
+    bottom: 0;
+    aspect-ratio: auto;
+    height: max(80%, 56.55vw);
+  }
+}
+
+.xray-inside {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 22px), transparent var(--r));
+  mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 22px), transparent var(--r));
+}
+
+.xray-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  transform: translate(calc(var(--x) - var(--r)), calc(var(--y) - var(--r)));
+  border-radius: 50%;
+  border: 1.5px solid rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 0 0 1px rgb(7 23 56 / 0.35),
+    0 10px 40px -8px rgb(7 23 56 / 0.6);
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.xray-plate[data-live="true"] .xray-ring {
+  opacity: 1;
+}
+
+/* The wet road runs out into the night the next section starts from. */
+.xray-road {
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(transparent, var(--color-navy-deep) 92%);
+  pointer-events: none;
+}
+
+/* Two loads, one switch: the pressed half takes the fender blue, the page's one accent. */
+.xray-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: calc(var(--radius-plate) + 3px);
+  border: 1.5px solid rgb(255 255 255 / 0.4);
+  background-color: rgb(7 23 56 / 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.xray-switch button {
+  min-height: 2.375rem;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-plate);
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--color-mist);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms var(--ease-out-strong);
+}
+
+.xray-switch button[aria-pressed="true"] {
+  background-color: var(--color-fender);
+  color: #fff;
+}
+
+.xray-switch button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .xray-switch button[aria-pressed="false"]:hover {
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .xray-switch {
+    background-color: var(--color-navy-deep);
+    backdrop-filter: none;
+  }
+}
+
+.xray-ring span {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: #fff;
+  text-shadow: 0 1px 10px rgb(7 23 56 / 0.9);
+  transition: opacity 250ms ease;
+}
+
+.xray-plate[data-used="true"] .xray-ring span {
+  opacity: 0;
+}
+
+/* ---- header ---- */
+.header-glass {
+  background-color: rgb(7 23 56 / 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .header-glass {
+    background-color: var(--color-navy-deep);
+    backdrop-filter: none;
+  }
+}
+
+/* ---- the bridge picture opens out to the full width as it scrolls into view ---- */
+.bridge-band {
+  height: min(86svh, 56.55vw);
+  min-height: 20rem;
+  overflow: hidden;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bridge-band {
+      animation: bridge-open linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 48%;
+    }
+    .bridge-band img {
+      animation: bridge-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+
+@keyframes bridge-open {
+  from {
+    clip-path: inset(9% 11% 9% 11% round 10px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+@keyframes bridge-settle {
+  from {
+    scale: 1.14;
+  }
+}
+
+/* ---- turntable ---- */
+/* A dark floor with one lamp over it, so the white cab has something to stand out against. */
+.turntable {
+  cursor: grab;
+  background:
+    radial-gradient(ellipse 62% 34% at 50% 82%, rgb(36 57 176 / 0.5), transparent 70%),
+    linear-gradient(var(--color-navy), var(--color-navy-deep));
+}
+
+.turntable[data-held="true"] {
+  cursor: grabbing;
+}

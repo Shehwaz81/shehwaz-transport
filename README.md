@@ -3,6 +3,23 @@
 Marketing site for Shehwaz Transport Inc. (Next.js, Tailwind). Company facts, service copy and
 the numbers shown on the door decal all live in `src/lib/data.ts`.
 
+## The hero, the bridge picture and the turntable
+
+Three things on the home page are renderings made with Higgsfield from the fleet photographs
+(`public/images/truck2.jpeg` and `truck3.jpeg`), not photographs:
+
+- The hero (`src/components/XrayHero.tsx`) stacks three pictures of the same frame:
+  `rig-dusk.webp` (the truck from outside), `rig-dusk-full.webp` and `rig-dusk-partial.webp`
+  (the same frame with the trailer wall cut away, loaded full and part-full). A lens that follows
+  the pointer shows the cutaway through the outside view. All three must stay the same size and
+  line up exactly; a replacement set has to be made as edits of one base picture.
+- `on-the-bridge.webp` is the wide picture that opens the cross-border section.
+- `public/unit-878.glb` is the tractor as a 3D model, turned by hand in
+  `src/components/Turntable.tsx`. It was generated from one studio view, so its far side is a
+  guess; the page says so.
+
+`night-skyline.webp` is the city the 3D scene below wraps round its horizon.
+
 ## The 3D truck and the map
 
 The home page opens on a scroll-driven 3D scene built with three.js, in `src/components/truck/`:
