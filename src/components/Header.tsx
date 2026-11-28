@@ -57,7 +57,6 @@ export function Header() {
             href={company.phoneHref}
             className="link-draw hidden items-center gap-2 font-semibold tabular-nums md:flex"
           >
-            <span aria-hidden className="size-2 rounded-full bg-amber" />
             <span className="font-medium text-mist max-xl:sr-only">Dispatch 24/7</span>
             {company.phone}
           </a>

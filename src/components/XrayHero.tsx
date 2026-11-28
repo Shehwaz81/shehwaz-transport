@@ -36,24 +36,10 @@ function spring(response: number) {
 const follow = spring(0.32);
 const breathe = spring(0.45);
 
-export function XrayHero({
-  children,
-  lead,
-}: {
-  children: React.ReactNode;
-  lead: React.ReactNode;
-}) {
+export function XrayHero({ children }: { children: React.ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null);
   const plateRef = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState<(typeof loads)[number]["id"]>("full");
-  const [open, setOpen] = useState(false);
-  const openRef = useRef(open);
-
-  useEffect(() => {
-    openRef.current = open;
-    // nudges the loop below; it reads openRef
-    plateRef.current?.dispatchEvent(new Event("lens:wake"));
-  }, [open]);
 
   useEffect(() => {
     const section = sectionRef.current!;
@@ -104,9 +90,7 @@ export function XrayHero({
           rest();
         }
       }
-      const tr = openRef.current
-        ? Math.hypot(pw, ph)
-        : base * (pressed ? 1.3 : 1);
+      const tr = base * (pressed ? 1.3 : 1);
       let moving = false;
       if (still) {
         x.x = tx;
@@ -189,7 +173,6 @@ export function XrayHero({
     section.addEventListener("pointerup", up);
     section.addEventListener("pointerleave", leave);
     section.addEventListener("pointercancel", leave);
-    plate.addEventListener("lens:wake", wake);
 
     return () => {
       window.clearTimeout(first);
@@ -200,16 +183,15 @@ export function XrayHero({
       section.removeEventListener("pointerup", up);
       section.removeEventListener("pointerleave", leave);
       section.removeEventListener("pointercancel", leave);
-      plate.removeEventListener("lens:wake", wake);
     };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="xray on-navy relative isolate h-svh min-h-[46rem] overflow-hidden text-white"
+      className="xray on-navy relative isolate h-svh overflow-hidden text-white"
     >
-      <div ref={plateRef} className="xray-plate" data-open={open}>
+      <div ref={plateRef} className="xray-plate">
         <Image
           src="/images/rig-dusk.webp"
           alt="Shehwaz Transport unit 878, a white Freightliner with royal-blue fenders, and trailer 8007 on the Windsor riverfront at dusk, with Detroit across the river."
@@ -231,40 +213,19 @@ export function XrayHero({
           ))}
         </div>
         <div aria-hidden className="xray-ring">
-          <span>Look inside the trailer</span>
+          <span>Look inside</span>
         </div>
         <div aria-hidden className="xray-road" />
       </div>
 
-      <div className="xray-layout shell relative h-full pt-24 pb-24 sm:pt-28 md:pb-10">
-        <div className="[grid-area:top]">{children}</div>
-        <div className="[grid-area:lead]">{lead}</div>
-
-        <div className="flex flex-wrap items-center gap-2 [grid-area:ctl]">
-          <div
-            role="group"
-            aria-label="What trailer 8007 is carrying"
-            className="xray-switch"
-          >
-            {loads.map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                aria-pressed={load === l.id}
-                onClick={() => setLoad(l.id)}
-              >
-                {l.label}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="btn btn-ghost-light min-h-11!"
-            aria-pressed={open}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? "Close the trailer" : "Open the trailer"}
-          </button>
+      <div className="shell relative flex h-full flex-col items-start justify-between pt-24 pb-24 sm:pt-28 md:pb-10">
+        <div>{children}</div>
+        <div role="group" aria-label="What trailer 8007 is carrying" className="xray-switch">
+          {loads.map((l) => (
+            <button key={l.id} type="button" aria-pressed={load === l.id} onClick={() => setLoad(l.id)}>
+              {l.label}
+            </button>
+          ))}
         </div>
       </div>
     </section>

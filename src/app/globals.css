@@ -489,6 +489,7 @@
 .xray {
   background: linear-gradient(var(--color-navy-deep) 4rem, #072a6f 46%, #072e78 60%, var(--color-navy-deep) 82%);
   touch-action: pan-y;
+  min-height: 36rem;
 }
 
 /* Narrow and upright screens show the whole truck, a little wider than the screen. */
@@ -497,7 +498,7 @@
   z-index: -1;
   left: -11%;
   width: 132%;
-  bottom: 13rem;
+  bottom: 12.5rem;
   aspect-ratio: 2688 / 1520;
   -webkit-mask-image: linear-gradient(transparent, #000 24%);
   mask-image: linear-gradient(transparent, #000 24%);
@@ -506,31 +507,19 @@
   --r: 0px;
 }
 
-/* On those the words stack above the truck and the controls sit under it; on wide screens the
-   lead and the controls share the road along the foot of the picture. */
-.xray-layout {
-  display: grid;
-  grid-template: "top" auto "lead" auto "." 1fr "ctl" auto / minmax(0, 1fr);
-  row-gap: 1rem;
-}
-
 @media (min-width: 48rem) {
   .xray-plate {
     bottom: 6.5rem;
   }
 }
 
+/* Wide screens fill with it, anchored to the road so extra height is all sky. A short window
+   keeps enough of that sky for the headline to clear the cab roof. */
 @media (min-aspect-ratio: 5/4) {
-  .xray-layout {
-    grid-template: "top top" auto ". ." 1fr "lead ctl" auto / minmax(0, 1fr) auto;
-    align-items: end;
-    column-gap: 2.5rem;
-    row-gap: 0;
+  .xray {
+    min-height: min(60vw, 64rem);
   }
-}
 
-/* Wide screens fill with it, anchored to the road so extra height is all sky. */
-@media (min-aspect-ratio: 5/4) {
   .xray-plate {
     left: 0;
     width: 100%;
@@ -555,10 +544,10 @@
   height: calc(var(--r) * 2);
   transform: translate(calc(var(--x) - var(--r)), calc(var(--y) - var(--r)));
   border-radius: 50%;
-  border: 1.5px solid rgb(255 176 31 / 0.85);
+  border: 1.5px solid rgb(255 255 255 / 0.9);
   box-shadow:
     0 0 0 1px rgb(7 23 56 / 0.35),
-    0 10px 40px -8px rgb(255 176 31 / 0.35);
+    0 10px 40px -8px rgb(7 23 56 / 0.6);
   opacity: 0;
   transition: opacity 250ms ease;
   pointer-events: none;
@@ -566,10 +555,6 @@
 
 .xray-plate[data-live="true"] .xray-ring {
   opacity: 1;
-}
-
-.xray-plate[data-open="true"] .xray-ring {
-  opacity: 0;
 }
 
 /* The wet road runs out into the night the next section starts from. */
@@ -581,20 +566,7 @@
   pointer-events: none;
 }
 
-.xray-hint .coarse {
-  display: none;
-}
-
-@media (hover: none) {
-  .xray-hint .fine {
-    display: none;
-  }
-  .xray-hint .coarse {
-    display: inline;
-  }
-}
-
-/* Two loads, one switch: the pressed half is a lit marker lamp. */
+/* Two loads, one switch: the pressed half takes the fender blue, the page's one accent. */
 .xray-switch {
   display: inline-flex;
   padding: 3px;
@@ -618,8 +590,8 @@
 }
 
 .xray-switch button[aria-pressed="true"] {
-  background-color: var(--color-amber);
-  color: var(--color-navy-deep);
+  background-color: var(--color-fender);
+  color: #fff;
 }
 
 .xray-switch button:active {

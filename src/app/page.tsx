@@ -47,14 +47,7 @@ const chapters = [
 export default function Home() {
   return (
     <>
-      <XrayHero
-        lead={
-          <p className="rise max-w-[46ch] leading-relaxed text-white [--i:3] sm:text-lg">
-            {company.name} is a carrier based in Windsor, Ontario: four trucks hauling dry van
-            freight between Canada and the United States, with dispatch on the phone 24/7.
-          </p>
-        }
-      >
+      <XrayHero>
         <h1 className="display text-[clamp(2.25rem,5.6vw,5.25rem)]">
           {["Cross-border freight,", "Windsor to Detroit and back."].map((line, i) => (
             <span key={line} className="line-mask" style={{ "--i": i } as React.CSSProperties}>
@@ -62,23 +55,18 @@ export default function Home() {
             </span>
           ))}
         </h1>
-        <div className="rise mt-6 hidden gap-3 [--i:2] md:flex">
-          <Link href="/#quote" className="btn btn-light">
-            Get a quote
-          </Link>
-          <a href={company.phoneHref} className="btn btn-ghost-light tabular-nums">
-            <Phone aria-hidden className="size-4" />
-            Call dispatch {company.phone}
-          </a>
-        </div>
+        <Link href="/#quote" className="btn btn-light rise mt-6 hidden [--i:2] md:inline-flex">
+          Get a quote
+        </Link>
       </XrayHero>
 
       <TruckStage chapters={chapters.map((c) => c.rail)}>
         <div className="shell flex h-svh flex-col pt-24 sm:pt-32">
           <h2 className="display max-w-[9em] text-5xl sm:text-7xl">Now walk around unit 878.</h2>
           <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-mist sm:text-xl">
-            Keep scrolling and the camera circles the truck: a full trailer, a shared one, at
-            highway speed, and over the bridge.
+            {company.name} is a carrier based in Windsor, Ontario: four trucks hauling dry van
+            freight between Canada and the United States. Keep scrolling and the camera circles
+            this one.
           </p>
         </div>
 
