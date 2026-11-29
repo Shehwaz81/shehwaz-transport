@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 /*
  * The hero picture, twice: the truck as it looks from the road, and the same frame with the
  * trailer's side wall cut away. A lens that follows the pointer shows the second through the
- * first, so a visitor can look inside trailer 8007. The switch below changes what is loaded.
+ * first, so a visitor can look inside the trailer. The switch below changes what is loaded.
  */
 
 const PICTURE = { w: 2688, h: 1520 };
@@ -194,7 +194,7 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
       <div ref={plateRef} className="xray-plate">
         <Image
           src="/images/rig-dusk.webp"
-          alt="Shehwaz Transport unit 878, a white Freightliner with royal-blue fenders, and trailer 8007 on the Windsor riverfront at dusk, with Detroit across the river."
+          alt="A Shehwaz Transport truck, a white Freightliner with royal-blue fenders, and its dry van trailer on the Windsor riverfront at dusk, with Detroit across the river."
           fill
           priority
           sizes="(min-aspect-ratio: 5/4) 100vw, 130vw"
@@ -220,7 +220,7 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
 
       <div className="shell relative flex h-full flex-col items-start justify-between pt-24 pb-24 sm:pt-28 md:pb-10">
         <div>{children}</div>
-        <div role="group" aria-label="What trailer 8007 is carrying" className="xray-switch">
+        <div role="group" aria-label="What the trailer is carrying" className="xray-switch">
           {loads.map((l) => (
             <button key={l.id} type="button" aria-pressed={load === l.id} onClick={() => setLoad(l.id)}>
               {l.label}

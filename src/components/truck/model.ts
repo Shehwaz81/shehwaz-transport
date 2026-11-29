@@ -3,7 +3,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { blob, both, box, canvas, clamp01, roundRect, cyl, dropTris, hash, heightOf, lathe, lerp, loft, merged, mirrorZ, noiseField, normalsFrom, onPlane, pair, rect, ring, roundedPath, shell, slab, smooth, softMax, softMin, strut, texture, tube, uvScale, type Geo, type V2, type V3 } from "./kit";
 
 /*
- * Unit 878 and trailer 8007: a Freightliner Coronado with a raised-roof sleeper, white over
+ * Our truck and trailer: a Freightliner Coronado with a raised-roof sleeper, white over
  * royal-blue fenders, pulling a 53 ft dry van. Measured from the photographs on the fleet section.
  * Metres; +x forward, +y up, +z the passenger side. The front axle is at x = 3.
  */
@@ -654,8 +654,6 @@ export function buildRig(o: { logoUrl: string; fontFamily: string; glow: THREE.T
     }
   };
   stick(sticker(lettered(2048, 200, (ctx, w, h) => fitText(ctx, "SHEHWAZ TRANSPORT INC.", w, h, "#1f33a8")), true), new THREE.PlaneGeometry(8.6, (8.6 * 200) / 2048), -10.6, 3.0, TW / 2 + 0.02);
-  stick(sticker(lettered(256, 128, (ctx, w, h) => fitText(ctx, "878", w, h, "#2238b4"))), new THREE.PlaneGeometry(0.44, 0.22), 3.36, 1.8, hoodHalf(3.36) + 0.006, Math.atan(0.38 / 2.02));
-  stick(sticker(lettered(96, 384, (ctx, w, h) => "8007".split("").forEach((d, i) => fitText(ctx, d, w, h / 4, "#2238b4", (i + 0.5) * (h / 4)))), true), new THREE.PlaneGeometry(0.17, 0.68), -3.12, 3.3, TW / 2 + 0.02);
   stick(
     sticker(lettered(512, 400, (ctx, w, h) => {
       ctx.strokeStyle = "#1c2f9c";

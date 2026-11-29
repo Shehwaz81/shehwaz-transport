@@ -4,7 +4,7 @@ import { buildRig } from "./model";
 import { makeEnvironment, makeLens, makeRiver, makeRoad, makeTown, pickTier } from "./world";
 
 /*
- * Unit 878 on a wet road at night. The truck itself is in model.ts and its
+ * Our truck on a wet road at night. The truck itself is in model.ts and its
  * surroundings in world.ts; this file holds the camera and the story.
  *
  * The scene is driven by one number, the chapter position `c`:
