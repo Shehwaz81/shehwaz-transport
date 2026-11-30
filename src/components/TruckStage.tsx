@@ -42,12 +42,14 @@ export function TruckStage({ chapters, children }: { chapters: string[]; childre
 
     (async () => {
       try {
+        // the 3D engine is the heaviest thing on the page: it waits until the first screen has loaded
+        if (document.readyState !== "complete") await new Promise((r) => window.addEventListener("load", r, { once: true }));
         const { createTruckScene } = await import("./truck/scene");
         await document.fonts.ready;
         if (dead) return;
         scene = createTruckScene(canvas, {
           reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-          logoUrl: "/images/logo-mark.png",
+          logoUrl: "/images/logo-mark.webp",
           fontFamily: getComputedStyle(document.body).fontFamily,
           onFirstFrame: () => setReady(true),
         });

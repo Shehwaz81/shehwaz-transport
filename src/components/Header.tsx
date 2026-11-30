@@ -30,7 +30,7 @@ export function Header() {
       <div className="shell flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <Image
-            src="/images/logo-mark.png"
+            src="/images/logo-mark.webp"
             alt=""
             width={40}
             height={40}

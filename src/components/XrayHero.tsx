@@ -41,6 +41,15 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
   const plateRef = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState<(typeof loads)[number]["id"]>("full");
 
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const done = () => setLoaded(true);
+    if (document.readyState === "complete") done();
+    else window.addEventListener("load", done, { once: true });
+    return () => window.removeEventListener("load", done);
+  }, []);
+
   useEffect(() => {
     const section = sectionRef.current!;
     const plate = plateRef.current!;
@@ -196,12 +205,14 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
           src="/images/rig-dusk.webp"
           alt="A Shehwaz Transport truck, a white Freightliner with royal-blue fenders, and its dry van trailer on the Windsor riverfront at dusk, with Detroit across the river."
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="(min-aspect-ratio: 5/4) 100vw, 130vw"
           className="object-cover object-bottom"
         />
         <div aria-hidden className="xray-inside">
-          {loads.map((l) => (
+          {/* the cutaways wait for the page to load, so the picture on top of them arrives first */}
+          {loaded && loads.map((l) => (
             <Image
               key={l.id}
               src={l.src}
