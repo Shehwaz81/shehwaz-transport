@@ -7,6 +7,11 @@ import { useEffect, useRef, useState } from "react";
  * The hero picture, twice: the truck as it looks from the road, and the same frame with the
  * trailer's side wall cut away. A lens that follows the pointer shows the second through the
  * first, so a visitor can look inside the trailer. The switch below changes what is loaded.
+ *
+ * The lens is a round window moved with a transform, and the cutaway inside it is moved the
+ * opposite way so it stays put on the truck. Nothing is repainted as it travels. It behaves
+ * like a drop of glass: it stretches along its path when it moves fast, swells and magnifies
+ * when pressed, and wobbles back when let go.
  */
 
 const PICTURE = { w: 2688, h: 1520 };
@@ -23,22 +28,30 @@ const loads = [
   },
 ] as const;
 
-// Critically damped spring: follows with weight, never overshoots, and can be re-aimed mid-flight.
-function spring(response: number) {
+const STRETCH = { perSpeed: 1 / 6000, max: 0.2 }; // how far it elongates, per pixel a second of travel
+const SWELL = 1.3; // how much wider it is while pressed
+const ZOOM = 0.4; // how much of that swell also magnifies what is inside
+
+// A spring that can be re-aimed mid-flight and keeps its speed. Damping 1 never overshoots; less wobbles.
+function spring(response: number, damping = 1) {
   const k = ((2 * Math.PI) / response) ** 2;
-  const c = 2 * Math.sqrt(k);
+  const c = 2 * damping * Math.sqrt(k);
   return (s: { x: number; v: number }, to: number, dt: number) => {
     s.v += (-k * (s.x - to) - c * s.v) * dt;
     s.x += s.v * dt;
     return Math.abs(s.x - to) > 0.3 || Math.abs(s.v) > 3;
   };
 }
-const follow = spring(0.32);
-const breathe = spring(0.45);
+const follow = spring(0.32); // under the hand: weight, no overshoot
+const settle = spring(0.42, 0.78); // let go: it carries its speed home and overshoots a little
+const swell = spring(0.38, 0.62); // pressed and released: a wobble
 
 export function XrayHero({ children }: { children: React.ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null);
   const plateRef = useRef<HTMLDivElement>(null);
+  const lensRef = useRef<HTMLDivElement>(null);
+  const insideRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
   const [load, setLoad] = useState<(typeof loads)[number]["id"]>("full");
 
   const [loaded, setLoaded] = useState(false);
@@ -53,6 +66,9 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const section = sectionRef.current!;
     const plate = plateRef.current!;
+    const lens = lensRef.current!;
+    const inside = insideRef.current!;
+    const label = labelRef.current!;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let pw = 0;
@@ -78,10 +94,21 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
     let raf = 0;
     let last = 0;
 
+    let angle = 0; // the way it is travelling
+
     const paint = () => {
-      plate.style.setProperty("--x", `${x.x.toFixed(1)}px`);
-      plate.style.setProperty("--y", `${y.x.toFixed(1)}px`);
-      plate.style.setProperty("--r", `${Math.max(0, r.x).toFixed(1)}px`);
+      const s = Math.max(0.05, r.x / base);
+      const speed = still ? 0 : Math.hypot(x.v, y.v);
+      if (speed > 20) angle = Math.atan2(y.v, x.v);
+      // longer along its path and narrower across it, so it keeps its area
+      const k = 1 + Math.min(STRETCH.max, speed * STRETCH.perSpeed);
+      const sx = s * k;
+      const sy = s / k;
+      const zoom = 1 + (s - 1) * ZOOM;
+      lens.style.transform = `translate3d(${(x.x - base).toFixed(1)}px,${(y.x - base).toFixed(1)}px,0) rotate(${angle.toFixed(3)}rad) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+      // the exact inverse of the lens, times the zoom about its centre: the cutaway stays on the truck
+      inside.style.transform = `translate(${base}px,${base}px) scale(${(zoom / sx).toFixed(4)},${(zoom / sy).toFixed(4)}) rotate(${(-angle).toFixed(3)}rad) translate(${(-x.x).toFixed(1)}px,${(-y.x).toFixed(1)}px)`;
+      label.style.transform = `translate3d(${x.x.toFixed(1)}px,${(y.x + r.x).toFixed(1)}px,0)`;
     };
 
     const frame = (now: number) => {
@@ -99,16 +126,17 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
           rest();
         }
       }
-      const tr = base * (pressed ? 1.3 : 1);
+      const tr = base * (pressed ? SWELL : 1);
       let moving = false;
       if (still) {
         x.x = tx;
         y.x = ty;
         r.x = tr;
       } else {
-        moving = follow(x, tx, dt) || moving;
-        moving = follow(y, ty, dt) || moving;
-        moving = breathe(r, tr, dt) || moving;
+        const to = held || sweepStart ? follow : settle;
+        moving = to(x, tx, dt) || moving;
+        moving = to(y, ty, dt) || moving;
+        moving = swell(r, tr, dt) || moving;
       }
       paint();
       if (moving || sweepStart) raf = requestAnimationFrame(frame);
@@ -129,7 +157,10 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
       const b = plate.getBoundingClientRect();
       pw = b.width;
       ph = b.height;
-      base = Math.min(170, Math.max(64, pw * 0.11));
+      base = Math.round(Math.min(170, Math.max(64, pw * 0.11)));
+      plate.style.setProperty("--d", `${base * 2}px`);
+      plate.style.setProperty("--pw", `${pw}px`);
+      plate.style.setProperty("--ph", `${ph}px`);
       if (!held && !sweepStart) rest();
       wake();
     };
@@ -210,22 +241,22 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
           sizes="(min-aspect-ratio: 5/4) 100vw, 130vw"
           className="object-cover object-bottom"
         />
-        <div aria-hidden className="xray-inside">
-          {/* the cutaways wait for the page to load, so the picture on top of them arrives first */}
-          {loaded && loads.map((l) => (
-            <Image
-              key={l.id}
-              src={l.src}
-              alt=""
-              fill
-              sizes="(min-aspect-ratio: 5/4) 100vw, 130vw"
-              className={`object-cover object-bottom transition-opacity duration-300 ${load === l.id ? "opacity-100" : "opacity-0"}`}
-            />
-          ))}
+        <div ref={lensRef} aria-hidden className="xray-lens">
+          <div ref={insideRef} className="xray-inside">
+            {/* the cutaways wait for the page to load, so the picture on top of them arrives first */}
+            {loaded && loads.map((l) => (
+              <Image
+                key={l.id}
+                src={l.src}
+                alt=""
+                fill
+                sizes="(min-aspect-ratio: 5/4) 100vw, 130vw"
+                className={`object-cover object-bottom transition-opacity duration-300 ${load === l.id ? "opacity-100" : "opacity-0"}`}
+              />
+            ))}
+          </div>
         </div>
-        <div aria-hidden className="xray-ring">
-          <span>Look inside</span>
-        </div>
+        <span ref={labelRef} aria-hidden className="xray-label">Look inside</span>
         <div aria-hidden className="xray-road" />
       </div>
 

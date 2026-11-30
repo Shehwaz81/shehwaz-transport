@@ -502,9 +502,6 @@
   aspect-ratio: 2688 / 1520;
   -webkit-mask-image: linear-gradient(transparent, #000 24%);
   mask-image: linear-gradient(transparent, #000 24%);
-  --x: 30%;
-  --y: 53%;
-  --r: 0px;
 }
 
 @media (min-width: 48rem) {
@@ -529,31 +526,46 @@
   }
 }
 
-.xray-inside {
-  position: absolute;
-  inset: 0;
-  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 22px), transparent var(--r));
-  mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 22px), transparent var(--r));
-}
-
-.xray-ring {
+/* The lens is a round window that only ever moves by transform; the script sets its size on resize. */
+.xray-lens {
   position: absolute;
   left: 0;
   top: 0;
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  transform: translate(calc(var(--x) - var(--r)), calc(var(--y) - var(--r)));
+  width: var(--d, 0);
+  height: var(--d, 0);
   border-radius: 50%;
-  border: 1.5px solid rgb(255 255 255 / 0.9);
+  overflow: hidden;
   box-shadow:
     0 0 0 1px rgb(7 23 56 / 0.35),
     0 10px 40px -8px rgb(7 23 56 / 0.6);
   opacity: 0;
   transition: opacity 250ms ease;
+  will-change: transform;
   pointer-events: none;
 }
 
-.xray-plate[data-live="true"] .xray-ring {
+/* the rim of the glass: a bright edge, and a shadow just inside it */
+.xray-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.9),
+    inset 0 0 26px rgb(7 23 56 / 0.5);
+}
+
+.xray-inside {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.xray-plate[data-live="true"] .xray-lens {
   opacity: 1;
 }
 
@@ -611,21 +623,23 @@
   }
 }
 
-.xray-ring span {
+.xray-label {
   position: absolute;
-  top: calc(100% + 0.6rem);
-  left: 50%;
-  translate: -50% 0;
+  left: 0;
+  top: 0;
+  translate: -50% 0.6rem;
   white-space: nowrap;
   font-size: 0.875rem;
   font-weight: 650;
   color: #fff;
   text-shadow: 0 1px 10px rgb(7 23 56 / 0.9);
+  opacity: 0;
   transition: opacity 250ms ease;
+  pointer-events: none;
 }
 
-.xray-plate[data-used="true"] .xray-ring span {
-  opacity: 0;
+.xray-plate[data-live="true"]:not([data-used="true"]) .xray-label {
+  opacity: 1;
 }
 
 /* ---- header ---- */
