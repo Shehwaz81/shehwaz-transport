@@ -15,7 +15,7 @@ export const company = {
 export const facts = [
   { value: "99%", label: "on-time delivery" },
   { value: "24/7", label: "dispatch, 365 days a year" },
-  { value: "4", label: "trucks, running dry van" },
+  { value: "Dry van", label: "trailers, full loads and part loads" },
   { value: "100%", label: "client satisfaction" },
 ];
 

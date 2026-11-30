@@ -14,7 +14,7 @@ Three things on the home page are renderings made with Higgsfield from the fleet
   the pointer shows the cutaway through the outside view. All three must stay the same size and
   line up exactly; a replacement set has to be made as edits of one base picture.
 - `on-the-bridge.webp` is the wide picture that opens the cross-border section.
-- `public/unit-878.glb` is the tractor as a 3D model, turned by hand in
+- `public/tractor.glb` is the tractor as a 3D model, turned by hand in
   `src/components/Turntable.tsx`. It was generated from one studio view, so its far side is a
   guess; the page says so.
 
@@ -24,7 +24,7 @@ Three things on the home page are renderings made with Higgsfield from the fleet
 
 The home page opens on a scroll-driven 3D scene built with three.js, in `src/components/truck/`:
 
-- `model.ts` is the truck: unit 878 (a Freightliner Coronado) and trailer 8007, modelled in code
+- `model.ts` is the truck (a Freightliner Coronado) and its trailer, modelled in code
   from the photographs in the fleet section. Colours, lettering and freight are all here.
 - `world.ts` is what surrounds it: the night lighting, the wet road and its reflections, the town
   lights, and the lens glow. It also picks cheaper settings for phones.

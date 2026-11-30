@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Rotate3d } from "lucide-react";
 
 /*
- * Unit 878's tractor as a model the visitor can turn by hand. It tracks the pointer one to one
- * while held and coasts on release, like a wheel given a push. The model (public/unit-878.glb)
+ * Our tractor as a model the visitor can turn by hand. It tracks the pointer one to one
+ * while held and coasts on release, like a wheel given a push. The model (public/tractor.glb)
  * was generated from the fleet photographs, and loads only once the section is near the screen.
  */
 
@@ -33,7 +33,7 @@ export function Turntable() {
           import("three/examples/jsm/libs/meshopt_decoder.module.js"),
           import("three/examples/jsm/environments/RoomEnvironment.js"),
         ]);
-        const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync("/unit-878.glb");
+        const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync("/tractor.glb");
         if (dead) return;
 
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -230,7 +230,7 @@ export function Turntable() {
       ref={wrapRef}
       tabIndex={0}
       role="img"
-      aria-label="A 3D model of unit 878's tractor. Drag it, or use the left and right arrow keys, to turn it round."
+      aria-label="A 3D model of one of our tractors. Drag it, or use the left and right arrow keys, to turn it round."
       className="turntable on-navy relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-plate select-none sm:aspect-[16/10]"
     >
       <canvas ref={canvasRef} aria-hidden className={`absolute inset-0 size-full transition-opacity duration-500 ${state === "ready" ? "opacity-100" : "opacity-0"}`} />

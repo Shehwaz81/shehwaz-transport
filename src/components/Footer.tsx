@@ -9,7 +9,7 @@ export function Footer() {
         <div className="flex items-end justify-between gap-8">
           <p className="display max-w-[9em] text-5xl sm:text-6xl md:text-7xl">{company.tagline}</p>
           <Image
-            src="/images/logo-mark.png"
+            src="/images/logo-mark.webp"
             alt={`${company.legalName} logo`}
             width={128}
             height={128}

@@ -40,6 +40,7 @@ Windsor–Detroit cross-border trucking. The company is based at the border, so 
 ## Brand Commitments
 
 - Name: Shehwaz Transport Inc. Small operation. It is NOT family-owned: never say so.
+- Never publish the number of trucks, or any truck's unit or trailer number, in copy, alt text or file names. Say "our trucks".
 - Tagline, from the business card: "Hauling Solutions You Can Trust".
 - Truck livery: white cab, royal-blue fenders, chrome.
 - Logo assets: `public/images/logo-full.png`, `public/images/logo.jpeg`, plus icons in `public/`.
@@ -47,7 +48,7 @@ Windsor–Detroit cross-border trucking. The company is based at the border, so 
 ## Evidence on Hand
 
 - Confirmed claims the owner stands behind: 99% on-time delivery, 100% client satisfaction, 24/7 dispatch, 4-truck dry van fleet, Windsor-based.
-- Real photography: trucks (`public/images/truck1.jpeg`, `truck2.jpeg`, `truck3.jpeg`) and `public/images/info.jpeg`. The owner's portrait was removed at the owner's request; do not show him.
+- Real photography: trucks (`public/images/truck2.jpeg`, `truck3.jpeg`) and `public/images/info.jpeg`. The owner's portrait was removed at the owner's request; do not show him.
 - No testimonials, named customers, case studies, certifications, or authority numbers (e.g. MC/DOT/CVOR) are on hand. Do not invent them.
 
 ## Product Principles
@@ -55,5 +56,5 @@ Windsor–Detroit cross-border trucking. The company is based at the border, so 
 1. Lead with the border. Cross-border Windsor–Detroit capability is the reason to choose this carrier over another one.
 2. Make dispatch easy to reach. The phone number and quote path should never be more than a glance away.
 3. Prove it's real. Real trucks, a real founder and real contact details carry more weight than polished generic claims.
-4. Be honest about size. A 4-truck operation offers direct contact and accountability; don't dress it up as a mega-carrier.
+4. Be honest about size. A small operation offers direct contact and accountability; don't dress it up as a mega-carrier, and don't state the truck count.
 5. Speak to drivers too. The site should read as a credible employer, not just a vendor.

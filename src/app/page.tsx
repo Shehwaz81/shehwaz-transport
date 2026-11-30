@@ -62,11 +62,10 @@ export default function Home() {
 
       <TruckStage chapters={chapters.map((c) => c.rail)}>
         <div className="shell flex h-svh flex-col pt-24 sm:pt-32">
-          <h2 className="display max-w-[9em] text-5xl sm:text-7xl">Now walk around unit 878.</h2>
+          <h2 className="display max-w-[10em] text-5xl sm:text-7xl">Now walk around one of our trucks.</h2>
           <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-mist sm:text-xl">
-            {company.name} is a carrier based in Windsor, Ontario: four trucks hauling dry van
-            freight between Canada and the United States. Keep scrolling and the camera circles
-            this one.
+            {company.name} is a carrier based in Windsor, Ontario. Our trucks haul dry van freight
+            between Canada and the United States. Keep scrolling and the camera circles this one.
           </p>
         </div>
 
@@ -97,7 +96,7 @@ export default function Home() {
         <div className="bridge-band">
           <Image
             src="/images/on-the-bridge.webp"
-            alt="Unit 878 crossing a suspension bridge at dusk, the city skyline behind it."
+            alt="A Shehwaz Transport truck crossing a suspension bridge at dusk, the city skyline behind it."
             width={2688}
             height={1520}
             sizes="100vw"
@@ -123,7 +122,7 @@ export default function Home() {
       <section id="fleet" className="shell py-20 sm:py-28">
         <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
           <div>
-            <h2 className="display text-5xl sm:text-7xl">Unit 878, all the way round.</h2>
+            <h2 className="display text-5xl sm:text-7xl">Our truck, all the way round.</h2>
             <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-steel">
               A Freightliner Coronado: white cab, blue fenders, chrome grille. Take hold of it and
               turn it. The model is built from our photographs, so the far side is a best guess.
@@ -131,48 +130,12 @@ export default function Home() {
           </div>
           <Turntable />
         </div>
-        <div className="mt-20 flex flex-col gap-5 sm:mt-28 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="display text-5xl sm:text-7xl">And this is the real one.</h2>
-          <p className="max-w-[44ch] text-lg leading-relaxed text-steel">
-            Everything above is a rendering. These are photographs of unit 878 and trailer 8007: white
-            cab, blue fenders, our name on the door. It&apos;s the truck that shows up at your dock.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-3 sm:grid-cols-3 sm:grid-rows-2 sm:gap-4">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-plate sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[30rem]">
-            <Image
-              src="/images/truck1.jpeg"
-              alt="A Shehwaz Transport truck parked on a city street: white Freightliner cab with royal-blue fenders and a chrome grille, pulling a dry van trailer."
-              fill
-              sizes="(min-width: 40rem) 66vw, 100vw"
-              className="object-cover object-[40%_60%]"
-            />
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-plate">
-            <Image
-              src="/images/truck2.jpeg"
-              alt="Unit 878 seen from the passenger side with its white dry van trailer, number 8007."
-              fill
-              sizes="(min-width: 40rem) 33vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-plate">
-            <Image
-              src="/images/truck3.jpeg"
-              alt="The same truck from the driver's side, showing the Shehwaz Transport name on the door."
-              fill
-              sizes="(min-width: 40rem) 33vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
       </section>
 
       <section className="bg-white">
         <div className="shell grid gap-14 py-20 sm:py-28 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 className="display text-5xl sm:text-7xl">Four trucks. One number to call.</h2>
+            <h2 className="display text-5xl sm:text-7xl">Our trucks. One number to call.</h2>
             <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-steel">
               {company.legalName} is based in Windsor. Being small means you deal with the same
               people on every load, and they&apos;re the ones accountable for it.
