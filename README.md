@@ -24,7 +24,7 @@ Three things on the home page are renderings made with Higgsfield from the fleet
 
 The home page opens on a scroll-driven 3D scene built with three.js, in `src/components/truck/`:
 
-- `model.ts` is the truck: unit 878 (a Freightliner Coronado) and trailer 8007, modelled in code
+- `model.ts` is the truck (a Freightliner Coronado) and its trailer, modelled in code
   from the photographs in the fleet section. Colours, lettering and freight are all here.
 - `world.ts` is what surrounds it: the night lighting, the wet road and its reflections, the town
   lights, and the lens glow. It also picks cheaper settings for phones.
