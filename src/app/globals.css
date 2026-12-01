@@ -642,6 +642,27 @@
   opacity: 1;
 }
 
+.xray-label::after {
+  content: "Look inside";
+}
+
+@media (hover: none) {
+  .xray-label::after {
+    content: "Drag to look inside";
+  }
+}
+
+/* With a mouse the lens is the pointer, so the arrow goes, and comes back over anything to press. */
+@media (hover: hover) and (pointer: fine) {
+  .xray:has(.xray-plate[data-live="true"]) {
+    cursor: none;
+  }
+
+  .xray :is(a, button) {
+    cursor: pointer;
+  }
+}
+
 /* ---- header ---- */
 .header-glass {
   background-color: rgb(7 23 56 / 0.82);
