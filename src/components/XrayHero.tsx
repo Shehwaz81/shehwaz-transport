@@ -12,6 +12,10 @@ import { useEffect, useRef, useState } from "react";
  * opposite way so it stays put on the truck. Nothing is repainted as it travels. It behaves
  * like a drop of glass: it stretches along its path when it moves fast, swells and magnifies
  * when pressed, and wobbles back when let go.
+ *
+ * A mouse carries the lens under the pointer. A finger would cover it, so on a touch screen the
+ * lens is dragged from anywhere, like a trackpad: it moves by as much as the finger does, glides
+ * on when flicked, stays where it is left, and jumps to a tap.
  */
 
 const PICTURE = { w: 2688, h: 1520 };
@@ -43,6 +47,8 @@ function spring(response: number, damping = 1) {
   };
 }
 const follow = spring(0.32); // under the hand: weight, no overshoot
+const drag = spring(0.14); // under a finger: all but one to one
+const GLIDE = 0.1; // seconds of travel a flick carries on for
 const settle = spring(0.42, 0.78); // let go: it carries its speed home and overshoots a little
 const swell = spring(0.38, 0.62); // pressed and released: a wobble
 
@@ -89,6 +95,9 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
     let tx = 0;
     let ty = 0;
     let held = false; // a pointer is over the picture
+    let finger: { x: number; y: number; t: number; vx: number; vy: number; moved: number } | null = null;
+    let parked = false; // a finger has left the lens somewhere, and it stays there
+    const within = (v: number, max: number) => Math.min(max, Math.max(0, v));
     let pressed = false;
     let sweepStart = 0; // 0 = not sweeping
     let raf = 0;
@@ -133,7 +142,7 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
         y.x = ty;
         r.x = tr;
       } else {
-        const to = held || sweepStart ? follow : settle;
+        const to = finger ? drag : held || sweepStart ? follow : settle;
         moving = to(x, tx, dt) || moving;
         moving = to(y, ty, dt) || moving;
         moving = swell(r, tr, dt) || moving;
@@ -161,7 +170,10 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
       plate.style.setProperty("--d", `${base * 2}px`);
       plate.style.setProperty("--pw", `${pw}px`);
       plate.style.setProperty("--ph", `${ph}px`);
-      if (!held && !sweepStart) rest();
+      if (parked) {
+        tx = within(tx, pw);
+        ty = within(ty, ph);
+      } else if (!held && !sweepStart) rest();
       wake();
     };
     const ro = new ResizeObserver(measure);
@@ -183,29 +195,70 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
           wake();
         }, 900);
 
+    const used = () => {
+      sweepStart = 0;
+      plate.dataset.used = "true";
+      wake();
+    };
     const aim = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        if (!finger) return;
+        const dx = e.clientX - finger.x;
+        const dy = e.clientY - finger.y;
+        const dt = Math.max(1, e.timeStamp - finger.t) / 1000;
+        tx = within(tx + dx, pw);
+        ty = within(ty + dy, ph);
+        // a short memory of the finger's speed, for the glide when it lifts
+        finger = { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: finger.vx * 0.4 + (dx / dt) * 0.6, vy: finger.vy * 0.4 + (dy / dt) * 0.6, moved: finger.moved + Math.abs(dx) + Math.abs(dy) };
+        used();
+        return;
+      }
       // over the buttons the lens stays where it was, so pressing one does not drag it off the trailer
       if ((e.target as Element).closest("a, button")) return;
       const b = plate.getBoundingClientRect();
       tx = e.clientX - b.left;
       ty = e.clientY - b.top;
       held = true;
-      sweepStart = 0;
-      plate.dataset.used = "true";
-      wake();
+      used();
     };
     const down = (e: PointerEvent) => {
       pressed = !(e.target as Element).closest("a, button");
-      aim(e);
+      if (e.pointerType !== "touch") return aim(e);
+      if (!pressed) return;
+      // take hold of the lens where it is, wherever the finger landed
+      if (sweepStart) {
+        tx = x.x;
+        ty = y.x;
+      }
+      finger = { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: 0, vy: 0, moved: 0 };
+      parked = true;
+      used();
     };
-    const up = () => {
+    const up = (e: PointerEvent) => {
       pressed = false;
+      if (finger) {
+        if (finger.moved < 10) {
+          // a tap sends the lens there
+          const b = plate.getBoundingClientRect();
+          tx = within(e.clientX - b.left, pw);
+          ty = within(e.clientY - b.top, ph);
+        } else if (!still && e.timeStamp - finger.t < 90) {
+          // a flick: it glides on to where that speed would carry it
+          tx = within(tx + finger.vx * GLIDE, pw);
+          ty = within(ty + finger.vy * GLIDE, ph);
+        }
+        finger = null;
+      }
       wake();
     };
-    const leave = () => {
-      held = false;
+    const leave = (e: PointerEvent) => {
       pressed = false;
-      rest();
+      // a finger that lifts, or hands over to scrolling, leaves the lens where it is
+      if (e.pointerType === "touch") finger = null;
+      else {
+        held = false;
+        if (!parked) rest();
+      }
       wake();
     };
     section.addEventListener("pointermove", aim);
@@ -256,7 +309,7 @@ export function XrayHero({ children }: { children: React.ReactNode }) {
             ))}
           </div>
         </div>
-        <span ref={labelRef} aria-hidden className="xray-label">Look inside</span>
+        <span ref={labelRef} aria-hidden className="xray-label" />
         <div aria-hidden className="xray-road" />
       </div>
 
