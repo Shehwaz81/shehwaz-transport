@@ -49,7 +49,7 @@ export default function Home() {
     <>
       <XrayHero>
         <h1 className="display text-[clamp(2.25rem,5.6vw,5.25rem)]">
-          {["Cross-border freight,", "Windsor to Detroit and back."].map((line, i) => (
+          {["Cross-border freight,", "Canada to US and back."].map((line, i) => (
             <span key={line} className="line-mask" style={{ "--i": i } as React.CSSProperties}>
               <span>{line} </span>
             </span>
